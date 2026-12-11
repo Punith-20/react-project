@@ -138,7 +138,7 @@ export default function LoginPage() {
           </form>
 
           <GoogleAuthButton
-            label="Continue with Google (Customer)"
+            label="Continue with Google"
             onSuccess={(u) => redirectForRole(u.role)}
             onError={(msg) => setError(msg)}
           />
