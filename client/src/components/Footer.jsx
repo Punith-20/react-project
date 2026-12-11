@@ -3,8 +3,8 @@ import { Building2 } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-slate-950 text-slate-300">
-      <div className="w-full px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-slate-950 text-slate-300 mt-16">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-white font-bold text-lg">
             <Building2 className="w-5 h-5 text-emerald-400" />
@@ -30,12 +30,6 @@ export default function Footer() {
             <li><Link to="/owner/overview" className="hover:text-white">Owner Dashboard</Link></li>
             <li><Link to="/admin/analytics" className="hover:text-white">Admin Dashboard</Link></li>
           </ul>
-        </div>
-        <div>
-          <h4 className="text-white text-sm font-semibold mb-3">Platform Stack</h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            React + Vite · Tailwind CSS · Node.js + Express · MongoDB · JWT Auth · Cloudinary · Google Maps API
-          </p>
         </div>
       </div>
       <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">

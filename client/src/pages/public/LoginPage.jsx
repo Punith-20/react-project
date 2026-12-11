@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Building2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import GoogleAuthButton from '../../components/GoogleAuthButton';
 
 const AUTH_IMAGE =
   'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=85';
@@ -135,6 +136,12 @@ export default function LoginPage() {
               {loading ? 'Signing in...' : 'Login'}
             </button>
           </form>
+
+          <GoogleAuthButton
+            label="Continue with Google (Customer)"
+            onSuccess={(u) => redirectForRole(u.role)}
+            onError={(msg) => setError(msg)}
+          />
 
           {/* Demo Accounts */}
           <div className="pt-4 border-t border-slate-100 space-y-2.5">

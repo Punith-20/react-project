@@ -52,6 +52,12 @@ export function AuthProvider({ children }) {
     return res.data.user;
   };
 
+  const googleAuth = async (payload) => {
+    const res = await api.post('/auth/google', payload);
+    saveSession(res.data.token, res.data.user);
+    return res.data.user;
+  };
+
   const logout = () => {
     localStorage.removeItem('estatehub_token');
     localStorage.removeItem('estatehub_user');
@@ -75,7 +81,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, register, logout, updateProfile, toggleFavorite }}
+      value={{ user, loading, login, register, googleAuth, logout, updateProfile, toggleFavorite }}
     >
       {children}
     </AuthContext.Provider>

@@ -459,8 +459,8 @@ export const createInitialData = () => {
       lat: 13.1007,
       lng: 77.5963,
       images: [
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80'
+        'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80'
       ],
       amenities: ['Terrace Access', 'Utility Area', 'Covered Parking', 'Pet Friendly'],
       rating: 4.8,
@@ -527,8 +527,8 @@ export const createInitialData = () => {
       lat: 12.9255,
       lng: 77.5468,
       images: [
-        'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=800&q=80'
+        'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80'
       ],
       amenities: ['Solar Heater', 'Near Metro', 'Wardrobes', 'Parking'],
       rating: 4.8,
