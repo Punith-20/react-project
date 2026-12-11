@@ -8,7 +8,18 @@ import GoogleMapView from '../../components/GoogleMapView';
 import api from '../../services/api';
 
 const PROPERTY_TYPES = ['Apartment', 'Villa', 'House', 'Townhouse', 'Penthouse', 'Studio', 'Commercial'];
-const CITIES = ['Indiranagar', 'Whitefield', 'Koramangala', 'Jayanagar', 'HSR Layout', 'Sadashivanagar', 'Hebbal'];
+const CITIES = [
+  'Indiranagar',
+  'Whitefield',
+  'Koramangala',
+  'Jayanagar',
+  'BTM Layout',
+  'Electronic City',
+  'Yelahanka',
+  'Marathahalli',
+  'Banashankari',
+  'Kengeri'
+];
 
 export default function PropertiesPage() {
   const [searchParams] = useSearchParams();
@@ -182,7 +193,8 @@ export default function PropertiesPage() {
               </div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {[
-                  { label: 'Under ₹50k/mo', min: '', max: '50000' },
+                  { label: '₹8k - ₹18k/mo', min: '8000', max: '18000' },
+                  { label: 'Under ₹20k/mo', min: '', max: '20000' },
                   { label: '₹50 Lac - ₹2 Cr', min: '5000000', max: '20000000' },
                   { label: '₹2 Cr+', min: '20000000', max: '' }
                 ].map((preset) => (
