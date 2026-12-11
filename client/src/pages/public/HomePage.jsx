@@ -6,11 +6,13 @@ import Footer from '../../components/Footer';
 import PropertyCard from '../../components/PropertyCard';
 import GoogleMapView from '../../components/GoogleMapView';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85';
 
 export default function HomePage() {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('all');
@@ -28,6 +30,10 @@ export default function HomePage() {
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     navigate(`/properties${searchTerm.trim() ? `?search=${encodeURIComponent(searchTerm.trim())}` : ''}`);
   };
 
@@ -128,10 +134,10 @@ export default function HomePage() {
 
         <div className="flex justify-center pt-2">
           <Link
-            to="/properties"
+            to={user ? '/properties' : '/login'}
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:bg-slate-100 transition shadow-sm"
           >
-            View All Properties
+            {user ? 'View All Properties' : 'Login to Browse & Buy Properties'}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -183,7 +189,7 @@ export default function HomePage() {
           <GoogleMapView
             properties={properties}
             heightClass="h-80"
-            onSelectProperty={(prop) => navigate(`/properties/${prop.id}`)}
+            onSelectProperty={(prop) => navigate(user ? `/properties/${prop.id}` : '/login')}
           />
         </div>
       </section>

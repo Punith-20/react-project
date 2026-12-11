@@ -46,8 +46,22 @@ export default function App() {
       <Routes>
         {/* Public Website */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/properties" element={<PropertiesPage />} />
-        <Route path="/properties/:id" element={<PropertyDetailsPage />} />
+        <Route
+          path="/properties"
+          element={
+            <ProtectedRoute>
+              <PropertiesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/properties/:id"
+          element={
+            <ProtectedRoute>
+              <PropertyDetailsPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 

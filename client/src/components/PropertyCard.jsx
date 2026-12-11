@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, MapPin, BedDouble, Bath, Maximize2, Star } from 'lucide-react';
+import { Heart, MapPin, BedDouble, Bath, Maximize2, Star, Lock } from 'lucide-react';
 import { FALLBACK_PROPERTY_IMAGE, formatCurrency } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -20,7 +20,7 @@ export default function PropertyCard({ property, onFavoriteChange }) {
 
   return (
     <Link
-      to={`/properties/${property.id}`}
+      to={user ? `/properties/${property.id}` : '/login'}
       className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col"
     >
       <div className="relative h-44 overflow-hidden bg-slate-100">
@@ -66,7 +66,14 @@ export default function PropertyCard({ property, onFavoriteChange }) {
 
         {/* Price Pill */}
         <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-white/95 text-slate-900 font-bold text-sm shadow">
-          {formatCurrency(property.price, property.listingType)}
+          {user ? (
+            formatCurrency(property.price, property.listingType)
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+              <Lock className="w-3.5 h-3.5" />
+              Login to view price
+            </span>
+          )}
         </div>
       </div>
 

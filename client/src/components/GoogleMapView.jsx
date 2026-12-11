@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MapPin, Navigation } from 'lucide-react';
 import { formatCurrency } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 let googleMapsLoaderPromise = null;
 
@@ -32,6 +33,7 @@ export default function GoogleMapView({
   onPickLocation,
   onSelectProperty
 }) {
+  const { user } = useAuth();
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
   const googleContainerRef = useRef(null);
   const leafletContainerRef = useRef(null);
@@ -155,7 +157,9 @@ export default function GoogleMapView({
         const lng = Number(prop.lng || centerLng);
         latLngs.push([lat, lng]);
 
-        const priceLabel = formatCurrency(prop.price, prop.listingType);
+        const priceLabel = user
+          ? formatCurrency(prop.price, prop.listingType)
+          : prop.city?.split(',')[0] || 'Login for price';
         const isSelected = prop.id === activeId;
         const badgeIcon = L.divIcon({
           className: 'estatehub-price-pin',
@@ -186,7 +190,7 @@ export default function GoogleMapView({
         leafletMapRef.current = null;
       }
     };
-  }, [useGoogle, centerLat, centerLng, zoom, pickerMode, properties, activeId]);
+  }, [useGoogle, centerLat, centerLng, zoom, pickerMode, properties, activeId, user]);
 
   if (useGoogle) {
     return (
@@ -226,7 +230,7 @@ export default function GoogleMapView({
             </div>
           </div>
           <span className="text-xs font-bold text-emerald-800 shrink-0">
-            {formatCurrency(activeProp.price, activeProp.listingType)}
+            {user ? formatCurrency(activeProp.price, activeProp.listingType) : 'Login to view price'}
           </span>
         </div>
       )}
